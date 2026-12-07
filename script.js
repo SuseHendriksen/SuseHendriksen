@@ -32,7 +32,7 @@
     { theme: 'Videos', title: 'Raveled', year: '2025',
       desc: 'Photo novel about childhood memories that strangely distort.',
       text: ['A photo novel inspired by "le jetee". The pictures are made with an analog camera and then scanned in by me. It\'s about someone that remembers her childhood memories but for some reason her memories start to change and she can\'t really remember who was actually in her childhood.'],
-      image: 'content/frontraveled.jpg', video: 'content/raveled.mp4', thumb: 'content/frontraveled.jpg',
+      image: 'content/frontraveled.jpg', video: '<iframe src="https://player.vimeo.com/video/1253411474?autopause=0&amp;player_id=0&amp;app_id=58479" width="5712" height="4284" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="Suse_raveled"></iframe>', thumb: 'content/frontraveled.jpg',
       images: ['content/frontraveled.jpg']
     },
       { theme: 'Poster', title: 'Punctuation', year: '2025',
@@ -302,21 +302,31 @@
     block.setAttribute('aria-label', P.title);
 
     /* first screen: big picture (or video) + title */
-    var hero = el('div', 'detail' + (P.video ? ' has-video' : ''));
+    var hero = el('div', 'detail' + ((P.video || P.vimeo) ? ' has-video' : ''));
     var media = el('div', 'detail-media'), text = el('div', 'detail-text');
     text.appendChild(el('h2', '', P.title));
-    if (P.video) {
-      var v = el('video', 'detail-video');
-      v.controls = true; v.playsInline = true; v.preload = 'metadata'; v.src = P.video;
-      if (WIDE[a]) v.poster = WIDE[a];
-      media.appendChild(v);
-      if (vidIO) vidIO.observe(v);
-     
-    } else {
-      var img = el('img', 'detail-shot'); img.src = ART[a]; img.alt = P.title;
-      if (!first) img.loading = 'lazy';
-      media.appendChild(img);
-    }
+ if (P.vimeo) {
+  var wrap = el('div', 'detail-embed');
+  var fr = document.createElement('iframe');
+  fr.src = 'https://player.vimeo.com/video/' + P.vimeo + '?autopause=0&player_id=0&app_id=58479';
+  fr.allow = 'autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share';
+  fr.setAttribute('allowfullscreen', '');
+  fr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+  fr.title = P.title;
+  fr.loading = 'lazy';
+  wrap.appendChild(fr);
+  media.appendChild(wrap);
+} else if (P.video) {
+  var v = el('video', 'detail-video');
+  v.controls = true; v.playsInline = true; v.preload = 'metadata'; v.src = P.video;
+  if (WIDE[a]) v.poster = WIDE[a];
+  media.appendChild(v);
+  if (vidIO) vidIO.observe(v);
+} else {
+  var img = el('img', 'detail-shot'); img.src = ART[a]; img.alt = P.title;
+  if (!first) img.loading = 'lazy';
+  media.appendChild(img);
+}
 
     hero.appendChild(media); hero.appendChild(text); 
 
