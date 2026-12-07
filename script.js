@@ -26,8 +26,8 @@
     { theme: 'Books', title: 'Fake it till you make it; The index', year: '2025',
       desc: 'A book about indexing.',
       text: ['This book is a design of the text "fake it till you make it by Anthony Grafton". The text is about indexing so I decided to make the book itself one big index. The main text has different hieraghies with different keywords. You can search for these keywords in the index next to the main text.'],
-      image: 'content/typecontent.jpg', thumb: 'content/typebook.jpg',
-      images: ['content/typebook.jpg', 'content/typecontent.jpg']
+      image: 'content/typecontent.jpg', thumb: 'content/Typebook.jpg',
+      images: ['content/Typebook.jpg', 'content/typecontent.jpg']
     },
     { theme: 'Videos', title: 'Raveled', year: '2025',
       desc: 'Photo novel about childhood memories that strangely distort.',
